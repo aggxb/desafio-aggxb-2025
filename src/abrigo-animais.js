@@ -54,6 +54,50 @@ class AbrigoAnimais {
     this.erro = null;
   }
 
+  // valida inexistência e duplicidade de animais
+  validaAnimais(animais) {
+    const animaisExistentes = new Set();
+
+    for (const animal of animais) {
+      const animalExiste = this.animais.find(
+        (animalAbrigo) => animalAbrigo.nome == animal,
+      );
+
+      if (!animalExiste) {
+        this.erro = 'Animal inválido';
+        return;
+      } else if (animaisExistentes.has(animal)) {
+        this.erro = 'Animal inválido';
+        return;
+      } else {
+        animaisExistentes.add(animal);
+      }
+    }
+  }
+
+  // valida inexistência e duplicidade de brinquedos
+  validaBrinquedos(brinquedosPessoa) {
+    const brinquedosExistentes = new Set();
+
+    for (const brinquedo of brinquedosPessoa) {
+      const brinquedoExiste = this.brinquedos.find(
+        (brinquedoAbrigo) => brinquedoAbrigo == brinquedo,
+      );
+
+      if (!brinquedoExiste) {
+        this.erro = 'Brinquedo inválido';
+        return;
+      } else if (brinquedosExistentes.has(brinquedo)) {
+        this.erro = 'Brinquedo inválido';
+        return;
+      } else {
+        brinquedosExistentes.add(brinquedo);
+      }
+    }
+  }
+
+  // verifica se o animal da execução é compatível com alguma das pessoas
+  // possui verificação especial para Loco
   validaCompatibilidade(animal, pessoa, brinquedosPessoa) {
     if (!animal) {
       return;
@@ -83,6 +127,7 @@ class AbrigoAnimais {
     }
   }
 
+  // após a validação de compatibilidade, decide o dono de acordo com as regras pré-definidas
   decideDono(animal) {
     if (!animal) {
       return;
@@ -135,48 +180,8 @@ class AbrigoAnimais {
     this.lista.sort((animal1, animal2) => animal1.localeCompare(animal2, 'pt'));
   }
 
-  // valida inexistência e duplicidade de animais
-  validaAnimais(animais) {
-    const animaisExistentes = new Set();
-
-    for (const animal of animais) {
-      const animalExiste = this.animais.find(
-        (animalAbrigo) => animalAbrigo.nome == animal,
-      );
-
-      if (!animalExiste) {
-        this.erro = 'Animal inválido';
-        return;
-      } else if (animaisExistentes.has(animal)) {
-        this.erro = 'Animal inválido';
-        return;
-      } else {
-        animaisExistentes.add(animal);
-      }
-    }
-  }
-
-  // valida inexistência e duplicidade de brinquedos
-  validaBrinquedos(brinquedosPessoa) {
-    const brinquedosExistentes = new Set();
-
-    for (const brinquedo of brinquedosPessoa) {
-      const brinquedoExiste = this.brinquedos.find(
-        (brinquedoAbrigo) => brinquedoAbrigo == brinquedo,
-      );
-
-      if (!brinquedoExiste) {
-        this.erro = 'Brinquedo inválido';
-        return;
-      } else if (brinquedosExistentes.has(brinquedo)) {
-        this.erro = 'Brinquedo inválido';
-        return;
-      } else {
-        brinquedosExistentes.add(brinquedo);
-      }
-    }
-  }
-
+  // recebe os brinquedos de ambas as pessoas e os animais a serem considerados
+  // responsável por executar todas as funções de validação
   encontraPessoas(brinquedosPessoa1, brinquedosPessoa2, ordemAnimais) {
     brinquedosPessoa1 = brinquedosPessoa1.split(',');
     brinquedosPessoa2 = brinquedosPessoa2.split(',');
